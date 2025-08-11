@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - GRACE Premier Foundations</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: none !important; /* Avoid flipped text */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GRACE Premier Foundations</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="container gallery-page-content">
+    <section class="gallery-section">
+      <h2 class="section-title">Our Projects</h2>
+
+      <!-- Completed Projects -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-front">Completed Projects</div>
+          <div class="card-back">
+            <div class="carousel">
+              <div class="carousel-track">
+                <div class="carousel-item"><img src="media/completed/images/image1.jpeg" alt="Completed Project 1"></div>
+                <div class="carousel-item"><img src="media/completed/images/image2.jpeg" alt="Completed Project 2"></div>
+                <div class="carousel-item"><img src="media/completed/images/image3.jpeg" alt="Completed Project 3"></div>
+                <div class="carousel-item"><img src="media/completed/images/image4.jpeg" alt="Completed Project 4"></div>
+                <div class="carousel-item"><img src="media/completed/images/image5.jpeg" alt="Completed Project 5"></div>
+                <div class="carousel-item"><img src="media/completed/images/image6.jpeg" alt="Completed Project 6"></div>
+                <div class="carousel-item"><img src="media/completed/images/image7.jpeg" alt="Completed Project 7"></div>
+                <div class="carousel-item"><img src="media/completed/images/image8.jpeg" alt="Completed Project 8"></div>
+                <div class="carousel-item"><img src="media/completed/images/image9.jpeg" alt="Completed Project 9"></div>
+                <div class="carousel-item"><img src="media/completed/images/santhom.jpeg" alt="Completed Project 10"></div>
+                <div class="carousel-item"><img src="media/completed/images/Vandalur.jpeg" alt="Completed Project 11"></div>
+              </div>
+            </div>
+            <p class="carousel-caption">Homes and apartments completed from 2010 to 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ongoing Projects -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-front">Ongoing Projects</div>
+          <div class="card-back">
+            <div class="carousel">
+              <div class="carousel-track">
+                <div class="carousel-item">
+                  <video id="project-video" muted playsinline autoplay>
+                    <source src="media/completed/videos/video1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+            </div>
+            <p class="carousel-caption">Live status from our current sites</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Projects -->
+      <div class="project-card">
+        <div class="card-inner">
+          <div class="card-front">Upcoming Projects</div>
+          <div class="card-back">
+            <div class="carousel">
+              <div class="carousel-track">
+                <div class="carousel-item"><img src="media/upcoming/future1.png" alt="Upcoming Project 1"></div>
+                <div class="carousel-item"><img src="media/upcoming/future2.png" alt="Upcoming Project 2"></div>
+                <div class="carousel-item"><img src="media/upcoming/future3.png" alt="Upcoming Project 3D Model"></div>
+              </div>
+            </div>
+            <p class="carousel-caption">Projects launching soon in Chennai</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 GRACE Premier Foundations</p>
+    <p>Call us: <a href="tel:+919940292275">+91 99402 92275</a></p>
+  </footer>
+
+  <a href="https://wa.me/919940292275" target="_blank" class="whatsapp-btn">
+    &#128172;
+  </a>
+
+  <script>
+    // Only apply carousel animation to carousels without video
+    document.querySelectorAll('.carousel').forEach(carousel => {
+      const hasVideo = carousel.querySelector('video');
+      if (hasVideo) return;
+
+      const track = carousel.querySelector('.carousel-track');
+      const items = carousel.querySelectorAll('.carousel-item');
+      let index = 0;
+
+      setInterval(() => {
+        index = (index + 1) % items.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+      }, 3000);
+    });
+
+    // Sequential video playback
+    const video = document.getElementById("project-video");
+    const sources = [
+      "media/completed/videos/video1.mp4",
+      "media/completed/videos/video3.mp4"
+    ];
+    let currentIndex = 0;
+
+    video.loop = false;
+
+    video.addEventListener("ended", () => {
+      currentIndex = (currentIndex + 1) % sources.length;
+      video.src = sources[currentIndex];
+      video.load();
+      video.play();
+    });
+  </script>
+</body>
+</html>
